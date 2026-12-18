@@ -16,11 +16,12 @@ openButton.addEventListener("click",()=>{
   if(opened)return;
   opened=true;
   openButton.disabled=true;
+  invitation.classList.add("is-visible");
+  invitation.setAttribute("aria-hidden","false");
   cover.classList.add("is-opening");
   window.setTimeout(()=>{
     cover.classList.add("is-open");
-    invitation.classList.add("is-visible");
-    invitation.setAttribute("aria-hidden","false");
+    invitation.classList.add("is-settled");
     window.scrollTo({top:0,behavior:"instant"});
   },1550);
 });
