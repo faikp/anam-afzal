@@ -3,123 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f0e7">
-  <meta name="description" content="The wedding celebration of Anam and Afzal.">
-  <title>Anam & Afzal — Wedding Invitation</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <style>
-    :root{--paper:#f6f1e8;--ink:#27372d;--green:#405746;--gold:#b69a65;--muted:#77796d;--line:rgba(64,87,70,.2)}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif}
-    button{font:inherit}.intro{position:fixed;inset:0;z-index:10;background:#26392e;display:grid;place-items:center;overflow:hidden;transition:visibility 1.2s}
-    .intro.hidden{visibility:hidden;pointer-events:none}.door{position:absolute;inset:0 50% 0 0;background:linear-gradient(135deg,#354b3b,#1e3026);border-right:1px solid rgba(214,190,139,.5);transition:transform 1.45s cubic-bezier(.77,0,.18,1)}
-    .door.right{inset:0 0 0 50%;border-right:0;border-left:1px solid rgba(214,190,139,.5)}
-    .intro.open .door.left{transform:translateX(-101%)}.intro.open .door.right{transform:translateX(101%)}
-    .door:after{content:"";position:absolute;inset:18px;border:1px solid rgba(214,190,139,.42)}
-    .door-mark{position:absolute;top:50%;font:500 clamp(2.5rem,8vw,5.5rem)/1 'Cormorant Garamond',serif;color:#e8dcc2;transform:translateY(-50%)}
-    .left .door-mark{right:16px}.right .door-mark{left:16px}
-    .intro-center{z-index:1;text-align:center;color:#f2e9d8;transition:opacity .35s}
-    .intro.open .intro-center{opacity:0}.intro-center small{letter-spacing:.34em;text-transform:uppercase;font-size:.65rem;color:#cbb88f}
-    .intro-center h1{font:500 clamp(2.6rem,8vw,5rem)/.95 'Cormorant Garamond',serif;margin:22px 0}
-    .open-btn{border:1px solid #cbb88f;background:transparent;color:#f2e9d8;padding:13px 24px;letter-spacing:.17em;text-transform:uppercase;font-size:.65rem;cursor:pointer}
-    .open-btn:hover{background:#cbb88f;color:#26392e}
-    main{opacity:0;transition:opacity 1s ease .75s}main.ready{opacity:1}
-    .hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:90px 24px 70px;position:relative;overflow:hidden}
-    .hero:before,.hero:after{content:"";position:absolute;width:260px;height:260px;border:1px solid var(--gold);border-radius:50%;opacity:.2}
-    .hero:before{top:-175px;left:-100px}.hero:after{bottom:-190px;right:-110px}
-    .eyebrow{letter-spacing:.32em;text-transform:uppercase;font-size:.65rem;color:var(--muted)}
-    .bismillah{font:italic 1.25rem 'Cormorant Garamond',serif;color:var(--green);margin-bottom:34px}
-    h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:500}
-    .hero h1{font-size:clamp(4rem,13vw,9rem);line-height:.82;margin:24px 0 20px;letter-spacing:-.045em}
-    .amp{color:var(--gold);font-style:italic;font-size:.72em}
-    .hero .sub{font:italic 1.35rem 'Cormorant Garamond',serif;color:var(--muted);margin:0}
-    .ornament{display:flex;align-items:center;gap:15px;margin:34px 0;color:var(--gold);font-size:1.1rem}.ornament:before,.ornament:after{content:"";width:54px;height:1px;background:var(--gold);opacity:.7}
-    .scroll-note{position:absolute;bottom:28px;letter-spacing:.2em;text-transform:uppercase;font-size:.58rem;color:var(--muted)}
-    section{padding:100px 24px}.inner{max-width:900px;margin:auto;text-align:center}
-    .section-kicker{color:var(--gold);letter-spacing:.25em;text-transform:uppercase;font-size:.62rem}
-    h2{font-size:clamp(2.8rem,7vw,5rem);line-height:.95;margin:18px 0 25px}
-    .intro-copy{font:italic 1.35rem/1.65 'Cormorant Garamond',serif;color:#667064;max-width:610px;margin:0 auto}
-    .details{background:#eae5d9}
-    .event-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);margin-top:48px;border:1px solid var(--line)}
-    .event{background:#eae5d9;padding:42px 20px}.event .symbol{font-size:1.35rem;color:var(--gold)}
-    .event h3{font-size:2rem;margin:12px 0}.event p{font-size:.82rem;line-height:1.8;color:#6f746a;margin:5px 0}
-    .event .placeholder{font-style:italic;color:#8a806b}
-    .quote{background:var(--green);color:#f5f0e7}.quote .section-kicker{color:#d5bd8a}
-    .quote h2{max-width:700px;margin:20px auto;font-style:italic}.quote p{color:#d9dfd5;font-size:.78rem;letter-spacing:.08em}
-    .closing{padding:110px 24px 90px}.closing h2{font-size:clamp(3.4rem,9vw,6.5rem)}
-    footer{text-align:center;padding:22px;color:#8a8b7e;font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;border-top:1px solid var(--line)}
-    @media(max-width:600px){section{padding:78px 20px}.event-grid{grid-template-columns:1fr}.event{padding:34px 18px}.hero{min-height:92svh}.bismillah{margin-bottom:24px}}
-    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
-  </style>
+  <meta name="theme-color" content="#f7f4ee">
+  <meta name="description" content="The wedding invitation of Anam and Afzal.">
+  <title>Anam & Afzal | Wedding Invitation</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-  <div class="intro" id="intro" aria-label="Wedding invitation opening">
-    <div class="door left"><span class="door-mark">A</span></div>
-    <div class="door right"><span class="door-mark">A</span></div>
-    <div class="intro-center">
-      <small>You're invited</small>
-      <h1>Anam <span class="amp">&</span> Afzal</h1>
-      <button class="open-btn" id="openInvite">Open invitation</button>
-    </div>
-  </div>
-  <main id="main">
-    <header class="hero">
-      <div class="bismillah">Bismillah</div>
-      <div class="eyebrow">Together with our families</div>
-      <h1>Anam <span class="amp">&</span><br>Afzal</h1>
-      <p class="sub">invite you to celebrate their Nikah</p>
-      <div class="ornament">✦</div>
-      <div class="eyebrow">A beautiful beginning</div>
-      <div class="scroll-note">Scroll to discover ↓</div>
-    </header>
-    <section>
-      <div class="inner">
-        <div class="section-kicker">With gratitude to Allah</div>
-        <h2>Two hearts,<br>one beautiful journey.</h2>
-        <p class="intro-copy">With the blessings of our families and the grace of Allah, we would be honoured to have you join us as we begin this new chapter together.</p>
-        <div class="ornament">✦</div>
-        <p class="eyebrow">Anam & Afzal · Nikah celebration</p>
-      </div>
+  <main>
+    <section class="hero" aria-labelledby="couple-names">
+      <p class="eyebrow">You are warmly invited</p>
+      <p class="bismillah">Bismillah</p>
+      <h1 id="couple-names">Anam <span>&</span> Afzal</h1>
+      <p class="hero-message">Together with their families, invite you to celebrate their Nikah.</p>
+      <a class="discover-link" href="#invitation">Discover the invitation <span aria-hidden="true">↓</span></a>
     </section>
-    <section class="details" id="details">
-      <div class="inner">
-        <div class="section-kicker">Save the date</div>
-        <h2>The celebration</h2>
-        <p class="intro-copy">A day made more special with your presence.</p>
-        <div class="event-grid">
-          <article class="event"><div class="symbol">✧</div><h3>Nikah</h3><p class="placeholder">Date to be announced</p><p class="placeholder">Time to be announced</p></article>
-          <article class="event"><div class="symbol">⌖</div><h3>Venue</h3><p class="placeholder">Venue details to be announced</p><p class="placeholder">Location details to follow</p></article>
-        </div>
-      </div>
+
+    <section class="invitation" id="invitation">
+      <p class="eyebrow">A new chapter begins</p>
+      <h2>With the blessings of Allah</h2>
+      <p class="body-copy">We would be honoured by your presence as we celebrate this special beginning.</p>
     </section>
-    <section class="quote">
-      <div class="inner">
-        <div class="section-kicker">A prayer for the journey</div>
-        <h2>“And We created you in pairs.”</h2>
-        <p>QUR'AN · 78:8</p>
-        <div class="ornament">✦</div>
-        <p>May Allah bless this union with love, mercy and endless barakah.</p>
-      </div>
-    </section>
-    <section class="closing">
-      <div class="inner">
-        <div class="section-kicker">Your presence is our present</div>
-        <h2>We can't wait<br>to celebrate with you.</h2>
-        <div class="ornament">✦</div>
-        <p class="intro-copy">With love,<br>Anam & Afzal</p>
-      </div>
-    </section>
-    <footer>Made with love · Anam & Afzal</footer>
   </main>
-  <script>
-    const intro = document.getElementById('intro');
-    const main = document.getElementById('main');
-    document.getElementById('openInvite').addEventListener('click', () => {
-      intro.classList.add('open');
-      main.classList.add('ready');
-      window.setTimeout(() => intro.classList.add('hidden'), 1550);
-    });
-  </script>
 </body>
 </html>
