@@ -6,11 +6,11 @@ button,a{-webkit-tap-highlight-color:transparent}
 .cover{position:relative;isolation:isolate;width:100%;height:100svh;height:100dvh;min-height:560px;overflow:hidden;background:#350611}
 .cover-image{position:absolute;inset:0;background:url("open.jpeg") center center/cover no-repeat;z-index:-2}
 .cover:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(35,0,8,.03),transparent 38%,rgba(35,0,8,.13));z-index:-1;pointer-events:none}
-.cover-copy{position:absolute;z-index:1;top:49%;left:0;width:100%;padding:0 20px;text-align:center;transform:translateY(-50%);transition:opacity .45s ease,transform .7s ease}
+.cover-copy{position:absolute;z-index:4;top:49%;left:0;width:100%;padding:0 20px;text-align:center;transform:translateY(-50%);transition:opacity .45s ease,transform .7s ease}
 .cover h1{margin:0;color:#fff8ef;font:400 clamp(52px,13vw,90px)/.9 var(--serif);letter-spacing:-.025em;text-shadow:0 2px 18px rgba(0,0,0,.16)}
 .cover h1 span{color:var(--gold);font-style:italic}
 .open-button{display:inline-flex;align-items:center;gap:13px;margin-top:31px;padding:10px 0 9px;border:0;border-bottom:1px solid rgba(238,215,174,.72);background:transparent;color:#fff8ef;font:400 9px var(--sans);letter-spacing:.22em;text-transform:uppercase;cursor:pointer}
-.open-button .arrow{color:var(--gold);font-size:14px;animation:arrow-drift 1.8s ease-in-out infinite}
+.open-button .arrow{color:var(--gold);font-size:14px;animation:arrow-drift 1.8s ease-in-out infinite}.open-button{position:relative;z-index:5;transition:letter-spacing .25s ease,opacity .25s ease}.open-button:hover,.open-button:focus-visible{letter-spacing:.3em;outline:none}.open-button:active{transform:scale(.96)}.open-button:focus-visible{outline:1px solid var(--gold);outline-offset:8px}
 .door{position:absolute;z-index:3;top:0;bottom:0;width:50%;background-image:url("open.jpeg");background-repeat:no-repeat;background-size:200% 100%;will-change:transform;transition:transform 1.55s cubic-bezier(.77,0,.18,1)}
 .door-left{left:0;background-position:left center;transform:translateX(0);border-right:1px solid rgba(225,190,133,.4)}
 .door-right{right:0;background-position:right center;transform:translateX(0);border-left:1px solid rgba(225,190,133,.4)}
