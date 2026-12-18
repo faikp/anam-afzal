@@ -3,27 +3,56 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f4ee">
+  <meta name="theme-color" content="#390711">
   <meta name="description" content="The wedding invitation of Anam and Afzal.">
-  <title>Anam & Afzal | Wedding Invitation</title>
+  <title>Anam & Afzal — Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body>
   <main>
-    <section class="hero" aria-labelledby="couple-names">
-      <p class="eyebrow">You are warmly invited</p>
-      <p class="bismillah">Bismillah</p>
-      <h1 id="couple-names">Anam <span>&</span> Afzal</h1>
-      <p class="hero-message">Together with their families, invite you to celebrate their Nikah.</p>
-      <a class="discover-link" href="#invitation">Discover the invitation <span aria-hidden="true">↓</span></a>
+    <section class="cover" id="cover" aria-label="Wedding invitation cover">
+      <div class="cover-shade"></div>
+      <div class="cover-copy">
+        <p class="cover-kicker">A celebration of love</p>
+        <h1>Anam <i>&</i> Afzal</h1>
+        <button class="open-invitation" id="openInvitation" type="button">
+          <span class="tap-pulse"></span>
+          <span>Tap to open</span>
+          <span class="tap-arrow" aria-hidden="true">↓</span>
+        </button>
+      </div>
+      <div class="door door-left" aria-hidden="true"></div>
+      <div class="door door-right" aria-hidden="true"></div>
+      <p class="cover-footer">Together with their families</p>
     </section>
 
-    <section class="invitation" id="invitation">
-      <p class="eyebrow">A new chapter begins</p>
-      <h2>With the blessings of Allah</h2>
-      <p class="body-copy">We would be honoured by your presence as we celebrate this special beginning.</p>
-    </section>
+    <div class="invitation-site" id="invitationSite" aria-hidden="true">
+      <section class="welcome-page">
+        <div class="welcome-overlay"></div>
+        <div class="welcome-content">
+          <p class="small-caps">Bismillah</p>
+          <p class="welcome-label">With the blessings of Allah</p>
+          <h2>Joyfully inviting you<br>to celebrate</h2>
+          <p class="couple-name">Anam <span>&</span> Afzal</p>
+          <div class="ornament" aria-hidden="true">✦</div>
+          <p class="welcome-note">As we begin a beautiful new chapter together, your presence and duas would mean the world to us.</p>
+          <a class="scroll-cue" href="#details">Discover the celebration <span>↓</span></a>
+        </div>
+      </section>
+
+      <section class="details-page" id="details">
+        <div class="details-copy">
+          <p class="small-caps">Save the date</p>
+          <h2>A day to remember</h2>
+          <p class="details-note">The details of our celebration</p>
+        </div>
+        <div class="date-art" role="img" aria-label="Burgundy wedding celebration illustration"></div>
+      </section>
+    </div>
   </main>
 </body>
 </html>
