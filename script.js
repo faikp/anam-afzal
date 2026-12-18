@@ -1,18 +1,16 @@
 const cover=document.getElementById("cover");
 const openButton=document.getElementById("openInvitation");
-const invitationSite=document.getElementById("invitationSite");
-let hasOpened=false;
-
+const invitation=document.getElementById("invitation");
+let opened=false;
 openButton.addEventListener("click",()=>{
-  if(hasOpened)return;
-  hasOpened=true;
+  if(opened)return;
+  opened=true;
   openButton.disabled=true;
   cover.classList.add("is-opening");
   window.setTimeout(()=>{
     cover.classList.add("is-open");
-    invitationSite.classList.add("is-visible");
-    invitationSite.setAttribute("aria-hidden","false");
-    document.body.style.background="#f8f4ed";
-    window.scrollTo({top:0,behavior:"smooth"});
-  },1450);
+    invitation.classList.add("is-visible");
+    invitation.setAttribute("aria-hidden","false");
+    window.scrollTo({top:0,behavior:"instant"});
+  },1550);
 });
